@@ -1,4 +1,4 @@
-# 手势操控（Gesture Mouse）—— 深度学习实践进阶题 1
+# 手势操控（Gesture Mouse）
 
 用目标检测模型实时识别手势并驱动鼠标：`one` 移动光标、`peace` 左键单击、`fist` 按住拖拽、
 `palm` 待机、`like/dislike` 滚轮上下。
@@ -15,11 +15,8 @@
 | 实时 demo（手势→鼠标） | `src/demo_mouse.py`、[docs/USAGE.md](docs/USAGE.md) |
 | 稳定层单元测试 | `tools/test_gesture_filter.py` |
 | 可视化图 | `src/predict_samples.py`、`tools/plot_arch.py`、`tools/plot_runs.py` |
-| 大作业文档（Word/PDF） | `docs/基于目标检测的手势操控_大作业报告.docx` |
-| 文档框架与排期 | [docs/report_outline.md](docs/report_outline.md)、[docs/plan.md](docs/plan.md) |
-| 演示视频脚本 | [docs/demo_script.md](docs/demo_script.md) |
-| 结果汇总 | [docs/RESULTS.md](docs/RESULTS.md)（自动生成） |
-| 无人值守流水线（排队训练→自动出报告） | `tools/night_pipeline.py`、`tools/finalize.py` |
+| 结果汇总 | [docs/RESULTS.md](docs/RESULTS.md) |
+| 无人值守流水线| `tools/night_pipeline.py`、`tools/finalize.py` |
 
 ## 数据
 
@@ -55,12 +52,6 @@ torch 2.4.0+cu121，ultralytics 8.4.99，onnxruntime 1.23.2）。
 .venv\Scripts\python.exe src\demo_mouse.py --weights runs\detect\yolo11n_640\weights\best.pt --record demo.mp4
 ```
 
-## 已知环境限制（本机沙箱，不影响你自己的机器）
-
-- 沙箱禁止命名管道 → `multiprocessing` 线程池不可用，`src/ultra_patch.py` 用串行实现替换
-  ultralytics 的文件扫描池，`--workers 0` 运行。
-- 写权限仅限工作区 → 依赖装在仓库内 `.venv`，`YOLO_CONFIG_DIR` 指向 `.ultralytics/`。
-- `pip` 自带下载器在本机报权限错 → `tools/winpip.py` 用 urllib 取 wheel 再交给 pip。
 
 ## 结果
 
@@ -77,6 +68,3 @@ torch 2.4.0+cu121，ultralytics 8.4.99，onnxruntime 1.23.2）。
 三条实测结论：**① 负样本比例是压低误触发最有效的手段**（7.32%→1.83%，精度还略升）；
 **② 输入分辨率在本任务上不是精度瓶颈**（640 与 416 相差 0.5 个百分点以内）；
 **③ 架构代际差异同样有限**（YOLOv8n 与 YOLO11n 差 0.3 个百分点内，但延迟更低）。
-
-误触发率与阈值选择见报告 5.5 / 5.6 节；conf 0.60 下基线误触发的 41.7% 是"误判为 palm"的良性误检
-（palm 在状态机里对应待机，不产生鼠标动作）。
