@@ -8,14 +8,12 @@
 | 内容 | 位置 |
 |---|---|
 | 数据集构建（下载→清洗→标注转换→主体无关划分） | `src/build_dataset.py`、`tools/check_dataset.py` |
-| 数据集说明卡（来源/许可/预处理/划分/偏差） | [docs/dataset_card.md](docs/dataset_card.md) |
 | 训练 | `src/train.py`、`tools/run_queue.py` |
 | 评测与量化指标 | `src/evaluate.py`、`tools/threshold_sweep.py`、`tools/fp_rate.py` |
 | 部署（ONNX 导出 + 延迟基准 + 一致性核对） | `src/export_onnx.py`、`tools/check_onnx.py` |
-| 实时 demo（手势→鼠标） | `src/demo_mouse.py`、[docs/USAGE.md](docs/USAGE.md) |
+| 实时 demo（手势→鼠标） | `src/demo_mouse.py`|
 | 稳定层单元测试 | `tools/test_gesture_filter.py` |
 | 可视化图 | `src/predict_samples.py`、`tools/plot_arch.py`、`tools/plot_runs.py` |
-| 结果汇总 | [docs/RESULTS.md](docs/RESULTS.md) |
 | 无人值守流水线| `tools/night_pipeline.py`、`tools/finalize.py` |
 
 ## 数据
@@ -52,7 +50,6 @@ torch 2.4.0+cu121，ultralytics 8.4.99，onnxruntime 1.23.2）。
 
 ## 结果
 
-全部数字见 [docs/RESULTS.md](docs/RESULTS.md)（由 `tools/summarize.py` 从 `reports/*.json` 生成）。
 四个实验都在同一测试集（797 名未参与训练的受试者）上评测：
 
 | 实验 | 输入 | mAP50 | mAP50-95 | 端到端延迟 | 误触发率@0.60 |
