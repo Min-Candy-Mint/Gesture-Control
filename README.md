@@ -23,9 +23,6 @@
 原始数据：**HaGRID 30k 384p**（`cj-mills/hagrid-sample-30k-384p`，CC-BY-SA-4.0，31,833 张图，
 含手部 bbox 标注与 user_id）。HaGRID 原始全量 552,992 张 1080p、716 GB，本项目取 30k 子集。
 
-> 课程给的 IPN Hand 官方站点 `gti.upm.es/~ipnhand` 已下线（DNS 无记录），且 IPN Hand 只提供
-> 视频级手势类别标注、没有逐帧手部框；本作业的判定目标是 bbox 检测，因此选择带手部框标注的
-> HaGRID 作为主数据源（课程明确允许"不局限于只用这个数据集"）。理由与对比见 `docs/plan.md`。
 
 构建结果（`--cap 3000 --neg_ratio 0.15`）：
 
